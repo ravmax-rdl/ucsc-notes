@@ -10,18 +10,18 @@ Add a new semester or year in [`app/data/catalog.ts`](app/data/catalog.ts) by ap
 
 ```ts
 {
-  id: "y1-sem02",
-  year: 1,
-  semester: 2,
-  label: "Year 1 · Semester 02",
-  shortLabel: "Y1 Sem 02",
-  notesBlobPrefix: "Compilations_Y01_S02/",
-  papersBlobPrefix: "Papers_Y01_S02/",
+  id: "y2-sem01",
+  year: 2,
+  semester: 1,
+  label: "Year 2 · Semester 01",
+  shortLabel: "Y2 Sem 01",
+  notesBlobPrefix: "Compilations_Y02_S01/",
+  papersBlobPrefix: "Papers_Y02_S01/",
   subjects: [/* ... */],
 }
 ```
 
-Upload matching PDFs under those two Blob prefixes. The home page lists every compilation and merges files by basename. Sample-paper filenames reuse each subject's note basename with a `_01` / `_02` suffix (see `paperFilenames` in `app/data/catalog.ts`), e.g. `Computer_Systems.pdf` -> `Computer_Systems_01.pdf`, `Computer_Systems_02.pdf`.
+Upload matching PDFs under those two Blob prefixes. The home page lists every compilation and merges files by basename. Subjects without an uploaded PDF show as "Coming soon", so a semester can be listed before its notes are ready. Sample-paper filenames reuse each subject's note basename with a `_01` / `_02` suffix (see `paperFilenames` in `app/data/catalog.ts`), e.g. `Computer_Systems.pdf` -> `Computer_Systems_01.pdf`, `Computer_Systems_02.pdf`.
 
 ## Stack
 
@@ -57,9 +57,15 @@ Papers_Y01_S01/
   Data_Structures_and_Program_Design_in_C_01.pdf
   Data_Structures_and_Program_Design_in_C_02.pdf
   ...
-Compilations_Y01_S02/   # add when ready
-  ...
-Papers_Y01_S02/         # add when ready
+Compilations_Y01_S02/
+  Foundations_of_Algorithms.pdf
+  Database_Management_Systems.pdf
+  Object_Oriented_Modelling_and_Programming.pdf
+  Internet_and_Web_Technologies.pdf
+  Operating_System_Concepts.pdf
+Papers_Y01_S02/
+  Foundations_of_Algorithms_01.pdf
+  Foundations_of_Algorithms_02.pdf
   ...
 ```
 

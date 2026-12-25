@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Route } from "./+types/home";
 import { COMPILATIONS } from "../data/catalog";
 import { listPdfsByPrefix } from "../lib/blob.server";
@@ -7,7 +8,7 @@ import { TopicNetworkViz } from "../components/TopicNetworkViz";
 import { SubjectArchive } from "../components/SubjectArchive";
 import { SiteFooter } from "../components/SiteFooter";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ }: Route.MetaArgs) {
   return [
     { title: "UCSC Notes | Course Compilations" },
     {
@@ -18,7 +19,7 @@ export function meta({}: Route.MetaArgs) {
   ];
 }
 
-export async function loader({}: Route.LoaderArgs) {
+export async function loader({ }: Route.LoaderArgs) {
   const compilations = await Promise.all(
     COMPILATIONS.map(async (compilation) => {
       const [notesBlobs, papersBlobs] = await Promise.all([
@@ -34,19 +35,16 @@ export async function loader({}: Route.LoaderArgs) {
 
 export default function Home({ loaderData }: Route.ComponentProps) {
   const { compilations } = loaderData;
-  const primary = compilations[0];
+  const [activeId, setActiveId] = useState(compilations[0].id);
+  const active = compilations.find((c) => c.id === activeId) ?? compilations[0];
+  const selection = { compilations, active, onSelect: setActiveId };
 
   return (
     <>
       <main>
         <Hero />
-        {primary ? (
-          <TopicNetworkViz
-            subjects={primary.subjects}
-            label={primary.shortLabel}
-          />
-        ) : null}
-        <SubjectArchive compilations={compilations} />
+        <TopicNetworkViz {...selection} />
+        <SubjectArchive {...selection} />
       </main>
       <SiteFooter />
     </>

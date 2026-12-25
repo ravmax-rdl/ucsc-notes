@@ -2,8 +2,10 @@
 
 import { ArrowUpRight, FilePdf } from "@phosphor-icons/react";
 import { motion, useReducedMotion } from "motion/react";
-import { useMemo, useState } from "react";
-import type { CompilationWithPdfs } from "../data/catalog";
+import {
+  CompilationPicker,
+  type CompilationSelection,
+} from "./CompilationPicker";
 import { SubjectIllustration } from "./SubjectIllustration";
 
 function formatSize(bytes: number | null): string | null {
@@ -14,18 +16,10 @@ function formatSize(bytes: number | null): string | null {
 
 export function SubjectArchive({
   compilations,
-}: {
-  compilations: CompilationWithPdfs[];
-}) {
+  active,
+  onSelect,
+}: CompilationSelection) {
   const reduce = useReducedMotion();
-  const [activeId, setActiveId] = useState(compilations[0]?.id ?? "");
-
-  const active = useMemo(
-    () => compilations.find((c) => c.id === activeId) ?? compilations[0],
-    [activeId, compilations],
-  );
-
-  if (!active) return null;
 
   return (
     <section id="subjects" className="border-b border-cf-border bg-cf-bg">
@@ -41,25 +35,11 @@ export function SubjectArchive({
             compilations can be added as storage folders grow.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-2">
-            {compilations.map((compilation) => {
-              const selected = compilation.id === active.id;
-              return (
-                <button
-                  key={compilation.id}
-                  type="button"
-                  onClick={() => setActiveId(compilation.id)}
-                  className={`min-h-10 rounded-sm border px-3 py-2 font-mono text-[12px] transition-colors duration-200 ${
-                    selected
-                      ? "border-cf-primary bg-cf-primary text-cf-on-primary"
-                      : "border-cf-border bg-cf-surface text-cf-text-muted hover:border-cf-primary hover:text-cf-text"
-                  }`}
-                >
-                  {compilation.shortLabel}
-                </button>
-              );
-            })}
-          </div>
+          <CompilationPicker
+            compilations={compilations}
+            active={active}
+            onSelect={onSelect}
+          />
         </div>
 
         <p className="mt-10 font-mono text-[12px] tracking-wide text-cf-primary">

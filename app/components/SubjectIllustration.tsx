@@ -299,6 +299,117 @@ export function SubjectIllustration({
           ))}
         </Frame>
       );
+    case "database":
+      return (
+        <Frame title={title}>
+          <motion.g animate={drift}>
+            <ellipse
+              cx="60"
+              cy="34"
+              rx="30"
+              ry="10"
+              stroke="var(--color-cf-primary)"
+              strokeWidth="2"
+            />
+            <path
+              d="M30 34v50c0 5.5 13.4 10 30 10s30-4.5 30-10V34"
+              stroke="var(--color-cf-primary)"
+              strokeWidth="2"
+            />
+            <motion.path
+              d="M30 51c0 5.5 13.4 10 30 10s30-4.5 30-10M30 68c0 5.5 13.4 10 30 10s30-4.5 30-10"
+              stroke="var(--color-cf-text-muted)"
+              strokeWidth="2"
+              animate={pulse}
+            />
+          </motion.g>
+        </Frame>
+      );
+    case "objects":
+      return (
+        <Frame title={title}>
+          <motion.g animate={drift}>
+            <rect
+              x="40"
+              y="22"
+              width="40"
+              height="28"
+              rx="1"
+              stroke="var(--color-cf-primary)"
+              strokeWidth="2"
+            />
+            <path
+              d="M40 32h40"
+              stroke="var(--color-cf-primary)"
+              strokeWidth="2"
+            />
+          </motion.g>
+          <path
+            d="M60 54l-5 8h10zM60 62v8M36 78v-8h48v8"
+            stroke="var(--color-cf-text-muted)"
+            strokeWidth="2"
+          />
+          {[20, 68].map((x) => (
+            <motion.path
+              key={x}
+              d={`M${x} 78h32v22h-32zM${x} 86h32`}
+              stroke="var(--color-cf-accent)"
+              strokeWidth="2"
+              animate={pulse}
+            />
+          ))}
+        </Frame>
+      );
+    case "web":
+      return (
+        <Frame title={title}>
+          <motion.g animate={drift}>
+            <circle
+              cx="60"
+              cy="60"
+              r="34"
+              stroke="var(--color-cf-primary)"
+              strokeWidth="2"
+            />
+            <motion.path
+              d="M26 60h68M31 43h58M31 77h58"
+              stroke="var(--color-cf-text-muted)"
+              strokeWidth="2"
+              animate={pulse}
+            />
+            <ellipse
+              cx="60"
+              cy="60"
+              rx="15"
+              ry="34"
+              stroke="var(--color-cf-primary)"
+              strokeWidth="2"
+            />
+          </motion.g>
+        </Frame>
+      );
+    case "operating-system":
+      return (
+        <Frame title={title}>
+          <circle
+            cx="60"
+            cy="60"
+            r="38"
+            stroke="var(--color-cf-text-muted)"
+            strokeWidth="2"
+          />
+          <motion.circle
+            cx="60"
+            cy="60"
+            r="25"
+            stroke="var(--color-cf-primary)"
+            strokeWidth="2"
+            strokeDasharray="8 5"
+            animate={pulse}
+          />
+          <circle cx="60" cy="60" r="11" fill="var(--color-cf-primary)" />
+        </Frame>
+      );
     default:
       return (
         <Frame title={title}>

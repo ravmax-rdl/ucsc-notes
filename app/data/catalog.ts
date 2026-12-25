@@ -6,7 +6,11 @@ export type SubjectIllustration =
   | "algebra"
   | "probability"
   | "algorithms"
-  | "engineering";
+  | "engineering"
+  | "database"
+  | "objects"
+  | "web"
+  | "operating-system";
 
 export type Subject = {
   slug: string;
@@ -214,6 +218,108 @@ export const COMPILATIONS: Compilation[] = [
           "Agile",
         ],
         illustration: "engineering",
+      },
+    ],
+  },
+  {
+    id: "y1-sem02",
+    year: 1,
+    semester: 2,
+    label: "Year 1 · Semester 02",
+    shortLabel: "Y1 Sem 02",
+    notesBlobPrefix: "Compilations_Y01_S02/",
+    papersBlobPrefix: "Papers_Y01_S02/",
+    subjects: [
+      {
+        slug: "foundations-of-algorithms",
+        title: "Foundations of Algorithms",
+        code: "SCS 1308",
+        file: "Foundations_of_Algorithms.pdf",
+        overview:
+          "Tree and graph structures, sorting, searching and hashing, with the running-time analysis needed to compare them.",
+        topics: [
+          "Complexity",
+          "Sorting",
+          "Searching",
+          "Hashing",
+          "Binary search trees",
+          "Balanced trees",
+          "Heaps",
+          "Graphs",
+        ],
+        illustration: "algorithms",
+      },
+      {
+        slug: "database-management-systems",
+        title: "Database Management Systems",
+        code: "SCS 1309",
+        file: "Database_Management_Systems.pdf",
+        overview:
+          "What a DBMS does and how to design for one: data modelling, the relational model, SQL, normalisation, and transactions.",
+        topics: [
+          "DBMS architecture",
+          "ER modelling",
+          "Relational model",
+          "SQL",
+          "Normalisation",
+          "Transactions",
+          "Indexing",
+        ],
+        illustration: "database",
+      },
+      {
+        slug: "object-oriented-modelling-and-programming",
+        title: "Object Oriented Modelling and Programming",
+        code: "SCS 1310",
+        file: "Object_Oriented_Modelling_and_Programming.pdf",
+        overview:
+          "Modelling a problem as cooperating objects in UML, then building it with encapsulation, inheritance, and polymorphism.",
+        topics: [
+          "Classes and objects",
+          "Encapsulation",
+          "Inheritance",
+          "Polymorphism",
+          "Abstraction",
+          "UML",
+          "Exceptions",
+        ],
+        illustration: "objects",
+      },
+      {
+        slug: "internet-and-web-technologies",
+        title: "Internet and Web Technologies",
+        code: "SCS 1311",
+        file: "Internet_and_Web_Technologies.pdf",
+        overview:
+          "How the internet carries a request, and how web applications answer it, from HTTP and page markup to server-side code.",
+        topics: [
+          "Internet protocols",
+          "HTTP",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "Server-side",
+          "Web security",
+        ],
+        illustration: "web",
+      },
+      {
+        slug: "operating-system-concepts",
+        title: "Operating System Concepts",
+        code: "SCS 1312",
+        file: "Operating_System_Concepts.pdf",
+        overview:
+          "How an operating system shares one machine between many programs: processes, scheduling, concurrency, memory, and file systems.",
+        topics: [
+          "Processes",
+          "Threads",
+          "Scheduling",
+          "Concurrency",
+          "Deadlock",
+          "Memory management",
+          "File systems",
+        ],
+        illustration: "operating-system",
       },
     ],
   },

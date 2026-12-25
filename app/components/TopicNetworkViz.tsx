@@ -2,7 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "motion/react";
-import type { SubjectWithPdf } from "../data/catalog";
+import {
+  CompilationPicker,
+  type CompilationSelection,
+} from "./CompilationPicker";
 
 type Node = {
   id: string;
@@ -33,12 +36,11 @@ function cssVar(name: string, fallback: string) {
 }
 
 export function TopicNetworkViz({
-  subjects,
-  label = "Active compilation",
-}: {
-  subjects: SubjectWithPdf[];
-  label?: string;
-}) {
+  compilations,
+  active,
+  onSelect,
+}: CompilationSelection) {
+  const { subjects, shortLabel: label } = active;
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reduce = useReducedMotion();
 
@@ -191,10 +193,14 @@ export function TopicNetworkViz({
           {subjects.length} subjects in {label}
         </h2>
         <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-cf-text-muted">
-          Modules in the selected compilation, linked by shared ideas across
-          math, systems, and software practice. Each subject carries two
-          satellite nodes for its sample papers.
+          Modules in the selected compilation, linked by shared ideas. Each
+          subject carries two satellite nodes for its sample papers.
         </p>
+        <CompilationPicker
+          compilations={compilations}
+          active={active}
+          onSelect={onSelect}
+        />
         <div className="mt-10 h-[360px] w-full md:h-[440px]">
           <canvas
             ref={canvasRef}
